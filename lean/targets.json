@@ -24,6 +24,30 @@
           "value": "该分类判定了整除、指定数位和与指定十进制前后缀这三个条件何时可以同时满足，覆盖全部正整数下标和任意长度的见证。"
         }
       },
+      "review": {
+        "boundary_cases": "The two decimal blocks can overlap. Taking the appended block empty permits N equal to n, as in the first nine terms.",
+        "correspondence": {
+          "conclusion": "At each positive index the sequence is zero exactly when the index is 11, 17 or 19. All other positive indices admit a witness.",
+          "correspondence": "The frozen prose and both translations specify the same witness predicate and sequence as Lean. The exceptional set matches the disjunction of the three equalities.",
+          "definitions": "The witness requires a positive multiple with the specified digit sum and both full decimal ends. The natural-number infimum defines the least admissible value or zero.",
+          "hypotheses": "The indices are positive integers. Candidate witnesses satisfy the given arithmetic and positional tests, including the ordinary decimal convention that permits overlap.",
+          "reviewer": "site-review-CWPTUAdAb4qeebANR8NTEQ-V-TuowRqKGSeVLPEN5J8",
+          "scope": "The source gives one independently stated conjecture covering both directions. The A077740 quotient has the same zero indices because the divisor is positive and every nonzero term is divisible by it.",
+          "source_statement": "The A077739 heading defines the sequence, OFFSET starts the indexing at one, and COMMENTS states the zero-index biconditional."
+        },
+        "dependencies": "The frozen statement uses Mathlib natural-number digits, divisibility, powers, remainder and infimum. The fixed Trureturing result proves the corresponding claim.",
+        "domains": "The index and the candidate witness are natural numbers with positivity required in the relevant outer binder and witness predicate.",
+        "evidence": {
+          "audit_sha256": "c4e52c027e8cbf95492013caa57e0adeb55b9e454553a3a56ac45aef04aabef2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76b269a8c9054cff252d16b8922a9ac900edfcf61c54be3747e88a67c8a91f82"
+        },
+        "nonvacuity": "The first term has witness 1. The full assertion covers every positive index and applies to both empty and nonempty witness sets.",
+        "preparer": "site-publication-694cc38993842bfa496db8dba88996fd85c023a9",
+        "reviewer": "site-review-CWPTUAdAb4qeebANR8NTEQ-V-TuowRqKGSeVLPEN5J8",
+        "source_sha256": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e",
+        "target_digest": "71f083e94ceb125804f262619c98713101b9ba2c4201fc8706517c70bda51f3a"
+      },
       "source": {
         "authors": [
           "Amarnath Murthy"
@@ -34,7 +58,7 @@
         "revision": "694cc38993842bfa496db8dba88996fd85c023a9",
         "sha256": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71f083e94ceb125804f262619c98713101b9ba2c4201fc8706517c70bda51f3a"
     }
   }
