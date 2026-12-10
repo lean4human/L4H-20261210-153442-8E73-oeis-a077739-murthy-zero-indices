@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero lies outside the source domain. The candidate zero is excluded from the witness set and serves as the fallback sequence value.",
+      "clause": "positive-witness",
+      "conclusion": "This clause supplies the arithmetic conditions for membership in the witness set. The prefix and suffix tests also apply.",
+      "definitions": "The witness set requires a positive multiple of n whose base-ten digits sum to n, with both positional conditions also required.",
+      "dependencies": "Mathlib Nat.digits at base ten produces the decimal digits of positive N. Their sum gives the digit sum in the definition.",
+      "hypotheses": "Each candidate satisfies 0 < N and n ∣ N and digit sum n. The index lower bound comes from the sequence offset.",
+      "nonvacuity": "At the first index n = 1 the candidate N = 1 satisfies positivity, divisibility and digit sum.",
+      "quantifiers": "The outer binder ranges over every natural n with 1 ≤ n. Each prospective witness N ranges over natural numbers subject to the local predicate.",
+      "scope_and_credit": "The arithmetic requirements come from the OEIS A077739 heading and OFFSET. The fixed Trureturing witness definition includes the same requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the bound forces r = 0 and permits N = n. The separate suffix test permits the prescribed ends to overlap.",
+      "clause": "full-decimal-ends",
+      "conclusion": "The conjunction expresses that the full decimal expansion of n appears at both ends of the ordinary decimal expansion of N.",
+      "definitions": "The prefix appends exactly k decimal places to n with remainder below ten to the k. The suffix modulus uses the full decimal width of n.",
+      "dependencies": "The ten-to-the-k bound gives the correct positional decomposition. The length of Nat.digits gives the decimal width of positive n.",
+      "hypotheses": "The prefix starts from positive n. The appended block can contain zeros, and the fixed-width suffix has remainder n.",
+      "nonvacuity": "At index one the positive single digit 1 passes both positional tests, in agreement with the first term of the OEIS sequence.",
+      "quantifiers": "For each candidate N at positive n the prefix allows any natural k and r satisfying the bound and positional equality.",
+      "scope_and_credit": "The source heading calls for both ends. The fixed Trureturing Begins and Witness definitions encode those same ends.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the first witness and minimum are both 1. An index with no witness has the zero value of the empty infimum.",
+      "clause": "minimum-or-zero",
+      "conclusion": "The Lean sequence implements both branches of the source definition, the least admissible positive multiple and zero for an empty set.",
+      "definitions": "Natural-number sInf gives the least member of a nonempty set and has value zero for an empty set.",
+      "dependencies": "The natural-number infimum lemmas Nat.sInf_mem and Nat.sInf_eq_zero justify the correspondence in the fixed theorem.",
+      "hypotheses": "Every witness is strictly positive, so the minimum of a nonempty witness set is always positive.",
+      "nonvacuity": "The first OEIS term illustrates a nonempty witness set. The entries at 11, 17 and 19 illustrate the zero branch.",
+      "quantifiers": "For each natural n the local sequence function takes the infimum over all natural N that satisfy the witness predicate.",
+      "scope_and_credit": "The minimum-or-zero rule belongs to the OEIS definition. The Trureturing sequence uses the same natural-number infimum of the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty appended block the candidate equals n. For single-digit positive n this meets both positional tests and the other witness conditions.",
+      "clause": "decimal-conventions",
+      "conclusion": "The definitions permit partially overlapping and coincident end blocks. A candidate may have any length consistent with the witness conditions.",
+      "definitions": "The canonical expansion starts with positive n and the width of n sets the suffix modulus. Each positional test applies to the same candidate.",
+      "dependencies": "The bound on r fixes the appended block width after k is chosen. Decimal digits and remainder express the suffix independently.",
+      "hypotheses": "The expansions are ordinary decimal expansions with no leading zeros. The predicate sets no maximum on candidate size or digit count.",
+      "nonvacuity": "The OEIS terms at indices one through nine use coincident ends, which the Lean rules admit with k = 0 and r = 0.",
+      "quantifiers": "The candidate and appended length range over the naturals subject to the witness tests, with no imposed size or length cutoff.",
+      "scope_and_credit": "The decimal conventions agree with the source heading and its initial terms. The fixed Trureturing declaration covers the same witness conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is included and has value 1 in the source data. All three distinguished indices are positive and included.",
+      "clause": "whole-biconditional",
+      "conclusion": "The biconditional requires no admissible witness at 11, 17 and 19, and a positive admissible witness at each other positive index.",
+      "definitions": "The sequence value is the least-or-zero value, and membership in the stated three-element set translates to the disjunction of three equalities.",
+      "dependencies": "The fixed Trureturing result has type claim, with the same witness predicate, natural infimum and final index formula as the frozen target.",
+      "hypotheses": "The only outer index hypothesis is 1 ≤ n. The requirements for a witness occur inside the definition of the sequence.",
+      "nonvacuity": "The source displays positive terms at indices such as 1 and 23 and zero at the named indices. The theorem concerns every positive index.",
+      "quantifiers": "The statement quantifies over every natural index n from one onward, with no upper cutoff on the index or candidate range.",
+      "scope_and_credit": "The OEIS COMMENTS labels the single full biconditional a conjecture. The cited later Trureturing declaration proves that exact scope in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76b269a8c9054cff252d16b8922a9ac900edfcf61c54be3747e88a67c8a91f82",
+  "repository": "lean4human/L4H-20261210-153442-8E73-oeis-a077739-murthy-zero-indices",
+  "reviewer_operation": "site-review-CWPTUAdAb4qeebANR8NTEQ-V-TuowRqKGSeVLPEN5J8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original A077739 heading, OFFSET and COMMENTS supply the witness conditions, minimum-or-zero rule, positive-index domain and complete biconditional. The initial values show that prescribed ends can coincide. The sole conjecture includes both directions. The A077740 cross-reference gives a quotient with the same zero set. All of these requirements are preserved by the frozen README and Target.",
+  "source_digest": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e",
+  "target_id": "proposition"
+}

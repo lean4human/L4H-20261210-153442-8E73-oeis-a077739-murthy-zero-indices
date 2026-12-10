@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $W_n$ be the set of positive multiples $N$ of $n$ whose decimal digit sum is $n$",
+      "id": "positive-witness",
+      "lean_fragment": "let witness := fun (n N : ℕ) =>\n    0 < N ∧ n ∣ N ∧ (Nat.digits 10 N).sum = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose decimal expansion begins and ends with the entire decimal expansion of $n$.",
+      "id": "full-decimal-ends",
+      "lean_fragment": "(∃ k r : ℕ, r < 10 ^ k ∧ N = n * 10 ^ k + r) ∧\n      N % 10 ^ (Nat.digits 10 n).length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the least element of $W_n$ when $W_n$ is nonempty, and put $a(n)=0$ when $W_n$ is empty.",
+      "id": "minimum-or-zero",
+      "lean_fragment": "let a : ℕ → ℕ := fun n => sInf {N : ℕ | witness n N}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The decimal expansions have no leading zeros. The prescribed prefix and suffix may overlap, including the case $N=n$. The size and length of $N$ are unrestricted.",
+      "id": "decimal-conventions",
+      "lean_fragment": "let witness := fun (n N : ℕ) =>\n    0 < N ∧ n ∣ N ∧ (Nat.digits 10 N).sum = n ∧\n      (∃ k r : ℕ, r < 10 ^ k ∧ N = n * 10 ^ k + r) ∧\n      N % 10 ^ (Nat.digits 10 n).length = n\n  let a : ℕ → ℕ := fun n => sInf {N : ℕ | witness n N}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n$$a(n)=0\\quad\\Longleftrightarrow\\quad n\\in\\{11,17,19\\}.$$",
+      "id": "whole-biconditional",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (a n = 0 ↔ n = 11 ∨ n = 17 ∨ n = 19)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-694cc38993842bfa496db8dba88996fd85c023a9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full biconditional for every positive index. It encodes both decimal ends arithmetically and returns the least witness with zero for an empty witness set.",
+      "credit": "OEIS A077739 credits Amarnath Murthy on 20 November 2002 and labels the classification a conjecture in COMMENTS. The cited Trureturing declaration proves the full classification in Lean.",
+      "motivation": "The sequence combines divisibility, a prescribed decimal digit sum and prescribed decimal ends. Its zero entries mark where the conditions cannot hold together.",
+      "statement": "For each positive integer $n$, let $W_n$ be the set of positive multiples $N$ of $n$ whose decimal digit sum is $n$ and whose decimal expansion begins and ends with the entire decimal expansion of $n$. Let $a(n)$ be the least element of $W_n$ when $W_n$ is nonempty, and put $a(n)=0$ when $W_n$ is empty.\n\nProve that for every positive integer $n$,\n$$a(n)=0\\quad\\Longleftrightarrow\\quad n\\in\\{11,17,19\\}.$$",
+      "title": "Murthy’s zero-index conjecture for the decimal sequence OEIS A077739"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述了所有正整数下标的完整双向命题。它用算术表达十进制前后缀，并以自然数下确界表示最小见证及空集情形的零值。",
+      "credit": "OEIS A077739 于 2002 年 11 月 20 日署名 Amarnath Murthy，分类命题见 COMMENTS 栏的猜想。所引 Trureturing 固定声明提供了完整 Lean 证明。",
+      "motivation": "该数列结合了整除、指定的十进制数位和与指定的前后缀。零值标记这些条件无法同时满足的下标。",
+      "statement": "对每个正整数 $n$，令 $W_n$ 为满足以下条件的正整数 $N$ 所成的集合：$N$ 是 $n$ 的倍数，$N$ 的十进制数位和等于 $n$，且 $N$ 的十进制表示以 $n$ 的完整十进制表示为前缀和后缀。若 $W_n$ 非空，令 $a(n)$ 为其中的最小元素。若 $W_n$ 为空，令 $a(n)=0$。\n\n证明对每个正整数 $n$ 都有\n$$a(n)=0\\quad\\Longleftrightarrow\\quad n\\in\\{11,17,19\\}.$$",
+      "title": "Murthy 关于十进制数列 OEIS A077739 零值下标的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153442-8E73-oeis-a077739-murthy-zero-indices",
+  "review_scope": {
+    "boundary_cases": "The two decimal blocks can overlap. Taking the appended block empty permits N equal to n, as in the first nine terms.",
+    "correspondence": {
+      "conclusion": "At each positive index the sequence is zero exactly when the index is 11, 17 or 19. All other positive indices admit a witness.",
+      "correspondence": "The frozen prose and both translations specify the same witness predicate and sequence as Lean. The exceptional set matches the disjunction of the three equalities.",
+      "definitions": "The witness requires a positive multiple with the specified digit sum and both full decimal ends. The natural-number infimum defines the least admissible value or zero.",
+      "hypotheses": "The indices are positive integers. Candidate witnesses satisfy the given arithmetic and positional tests, including the ordinary decimal convention that permits overlap.",
+      "reviewer": "site-review-CWPTUAdAb4qeebANR8NTEQ-V-TuowRqKGSeVLPEN5J8",
+      "scope": "The source gives one independently stated conjecture covering both directions. The A077740 quotient has the same zero indices because the divisor is positive and every nonzero term is divisible by it.",
+      "source_statement": "The A077739 heading defines the sequence, OFFSET starts the indexing at one, and COMMENTS states the zero-index biconditional."
+    },
+    "dependencies": "The frozen statement uses Mathlib natural-number digits, divisibility, powers, remainder and infimum. The fixed Trureturing result proves the corresponding claim.",
+    "domains": "The index and the candidate witness are natural numbers with positivity required in the relevant outer binder and witness predicate.",
+    "nonvacuity": "The first term has witness 1. The full assertion covers every positive index and applies to both empty and nonempty witness sets.",
+    "preparer": "site-publication-694cc38993842bfa496db8dba88996fd85c023a9",
+    "reviewer": "site-review-CWPTUAdAb4qeebANR8NTEQ-V-TuowRqKGSeVLPEN5J8",
+    "source_sha256": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e",
+    "target_digest": "71f083e94ceb125804f262619c98713101b9ba2c4201fc8706517c70bda51f3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "OEIS A077739, COMMENTS. “Conjecture: a(n) = 0 if and only if n is 11, 17 or 19.” The sequence definition is in the heading, and OFFSET starts at 1.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Amarnath Murthy and states the zero-index classification as a conjecture. The cited Trureturing declaration gives a complete Lean proof for every positive index, including the link between the minimum-or-zero sequence and the existence of a witness.",
+    "revision": "694cc38993842bfa496db8dba88996fd85c023a9",
+    "sha256": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e"
+  },
+  "source_digest": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e",
+  "sources": {
+    "README.md": {
+      "sha256": "1f11e79157e501367a9699783a34a143767b577a2215951e19a4489814f7121e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let witness := fun (n N : ℕ) =>\n    0 < N ∧ n ∣ N ∧ (Nat.digits 10 N).sum = n ∧\n      (∃ k r : ℕ, r < 10 ^ k ∧ N = n * 10 ^ k + r) ∧\n      N % 10 ^ (Nat.digits 10 n).length = n\n  let a : ℕ → ℕ := fun n => sInf {N : ℕ | witness n N}\n  ∀ n : ℕ, 1 ≤ n → (a n = 0 ↔ n = 11 ∨ n = 17 ∨ n = 19)\n",
+    "state": "preparing",
+    "target_digest": "71f083e94ceb125804f262619c98713101b9ba2c4201fc8706517c70bda51f3a"
+  },
+  "target_id": "proposition"
+}
